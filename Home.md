@@ -93,7 +93,6 @@ Unittests are given with *test_chessboard.py*, *test_eco.py*, *test_pgn.py*, and
     python -m unittest test_pgn.py --verbose
 ```
 
-
 ## Installation and usage
 1. actually no package to install, just download the master branch
 2. install the TTF at your system, see [README.md](https://github.com/hlotze/pgn2docx/blob/master/README.md)
