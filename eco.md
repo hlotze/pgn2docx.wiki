@@ -12,10 +12,10 @@ ECO used here is for chess game classification, based on the initial plies of th
 |2013|E99|Indian Defenses|King's Indian|Orthodox, Aronin-Taimanov, Benko attack|1. d4 Nf6 2. c4 g6 ... 10. f3 f5 11. g4|g4|r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P1P1/2N2P2/PP2B2P/R1BQNRK1 b - - 0 11|11. g4 ... |
 
 ## other eco classifications
-There are several others, not only with 2.000 but ~12.000 lines, or with mutiple languages. A good eco list is given at [Wikipedia ECO](https://en.wikipedia.org/wiki/List_of_chess_openings). [SCID](http://scid.sourceforge.net/) is a free opening explorer and more"
+There are several others, not only with 2.000 but ~12.000 lines, or with mutiple languages. A good eco list is given at [Wikipedia ECO](https://en.wikipedia.org/wiki/List_of_chess_openings). [SCID](http://scid.sourceforge.net/) is a free opening explorer and more!
 
 ## Some historical aspects
-Originally mens' work on eco has been started [1497](https://en.wikipedia.org/wiki/Chess_theory#Opening_theory) or [1974-1979](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings.
+Originally mens' work on eco has been started [1497](https://en.wikipedia.org/wiki/Chess_theory#Opening_theory) or [1974-1979](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings).
 
 From ancient aspects the eco can be seen as: both oponents aggreed starting positions, with that the oponents will start their game, see [Wikipedia Tabija (ger.only)](https://de.wikipedia.org/wiki/Tabija) or [The Arabic origin of the chess term “Tabiya”](https://arabic-for-nerds.com/knights-tour-ancient-arab-chess-puzzle/).
 
