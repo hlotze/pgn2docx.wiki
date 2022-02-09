@@ -1,3 +1,4 @@
+## About
 Rediscovering playing chess during Corona lock down, I am missing printouts or pdf [booklets](https://helpx.adobe.com/acrobat/kb/print-booklets-acrobat-reader.html) of my chess games - so the work with these scripts began and the repo gets alive.
 
 With [`python-chess`](https://python-chess.readthedocs.io/en/latest/), the analysis of pgn files became straightforward, and svg rendering of graphs works fine. 
