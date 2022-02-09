@@ -6,7 +6,7 @@ Getting familiar with [`python-chess`](https://python-chess.readthedocs.io/en/la
 
 Mapping of Chess fonts to its code gets a task, initially realized by functions of the the chessbord.py. E.g. directly taking a [`chess.Board`](https://python-chess.readthedocs.io/en/latest/) to a TTF Chess string with `chessboard.board2ttf(board: chess.Board) -> str`
 
-[[images/chess_diagram.pgn|alt='chess diagram with TTF Chess Condal']]
+[[images/chess_diagram.png|alt='chess diagram with TTF Chess Condal']]
 
 There are several Chess TTFs (e.g. see [enpassant.dk](http://www.enpassant.dk/chess/fonteng.htm)), some have a common mapping. Four fonts have been chosen *Chess Condal*, *Chess Kingdom*, *Chess Leipzig* and *Chess Merida*. Those TTF needs to be installed on your machine, if you like to view the docx digrams with your office app, otherwise you will see garbage text. 
 
