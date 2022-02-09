@@ -7,20 +7,53 @@ This reminds me about my old chess books' diagrams, I recognize the True Type Fo
 
 Next the mapping of Chess fonts to its code became a task, initially realized by functions of the [`chessbord.py`](chessboard.md).
 
-There are several Chess TTFs (e.g. see [enpassant.dk](http://www.enpassant.dk/chess/fonteng.htm)). Four fonts have been chosen *Chess Condal*, *Chess Kingdom*, *Chess Leipzig* and *Chess Merida* that have a common mapping. Those TTF needs to be installed on your machine, if you like to view the docx digrams with your office app, otherwise you will see garbage text. The mapping for these four TTF is provided with the scripts; the folder `TTF/` gives you that TTFs.
+There are several Chess TTFs (e.g. see [enpassant.dk](http://www.enpassant.dk/chess/fonteng.htm)). Four fonts have been chosen *Chess Condal*, *Chess Kingdom*, *Chess Leipzig* and *Chess Merida* that have a common mapping. Those TTF needs to be installed on your machine, if you like to view the docx digrams with your office app, otherwise you will see garbage text. The mapping for these four TTF is provided with the scripts; the folder `TTF/` gives you that TTFs for your installation; for deatils see [TTF page](ttf.md).
 
 Generation of docx documents is done by [python-openxml](https://github.com/python-openxml/python-docx) / [python-docx](https://python-docx.readthedocs.io/en/latest/). 
 
-`DOCX/` gives some examples of generated docx and its pdfs.
-
-[[images/chess_diagram.png|alt='chess diagram with TTF Chess Condal']]
+The folder `DOCX/` gives some examples of generated docx and its pdfs.
 
 ## The input - your pgn file(s)
+Your pgn file, that you want some docx from, shall be stored at folder `PGN/` it is structured and has lots, somtimes thousands, of those games' data in it (details at [Wikipedia PGN](https://en.wikipedia.org/wiki/Portable_Game_Notation)):
 
+```
+[Event "F/S Return Match"]
+[Site "Belgrade, Serbia JUG"]
+[Date "1992.11.04"]
+[Round "29"]
+[White "Fischer, Robert J."]
+[Black "Spassky, Boris V."]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 {This opening is called the Ruy Lopez.}
+4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Nb8 10. d4 Nbd7
+11. c4 c6 12. cxb5 axb5 13. Nc3 Bb7 14. Bg5 b4 15. Nb1 h6 16. Bh4 c5 17. dxe5
+Nxe4 18. Bxe7 Qxe7 19. exd6 Qf6 20. Nbd2 Nxd6 21. Nc4 Nxc4 22. Bxc4 Nb6
+23. Ne5 Rae8 24. Bxf7+ Rxf7 25. Nxf7 Rxe1+ 26. Qxe1 Kxf7 27. Qe3 Qg5 28. Qxg5
+hxg5 29. b3 Ke6 30. a3 Kd6 31. axb4 cxb4 32. Ra5 Nd5 33. f3 Bc8 34. Kf2 Bf5
+35. Ra7 g6 36. Ra6+ Kc5 37. Ke1 Nf4 38. g3 Nxh3 39. Kd2 Kb5 40. Rd6 Kc5 41. Ra6
+Nf2 42. g4 Bd3 43. Re6 1/2-1/2
+```
+From your own games at [lichess.org](https://lichess.org/) you can get the pgn of your finished games at your *profile* and the download button (the very right one): 
+
+[[images/lichess_download.png|alt='lichess download button']]
+
+Other sources for pgn files are:
+
+- [pgnmentor](https://www.pgnmentor.com/files.html)
+- [The week in chess](https://theweekinchess.com/a-year-of-pgn-game-files), the very right column of the table give the download link to the pgn file of the event
+- and lots of other, just google them
+
+In most cases you will get zipped files, the scripts will only process unzipped pgn files; *\<your_pgn_file\>.pgn*.
+
+## The output - a docx document
 
 [[images/printout060.png|alt='chess docx printout']]
 
-## The output - a docx document
+The docx files are stored at folder `DOCX/`. Each game of a pgn file will get its own docx file.
+
+Tags 1-4 of the *seven tag roaster* are used for the docx file name; e.g.: "*2001-01-11_Troll Masters_Gausdal NOR_( Sorensen,H - Carlsen,Magnus ).docx*". If that file name exists, the file will be stored with a increasing running number: *file_name-1.docx*
+
 A docx is structured with
 - a header at each page, with five elements of the *seven tag roaster*
   1. games date
@@ -29,23 +62,50 @@ A docx is structured with
   4. black player
   5. result
 
-- tags 1-4 are used for the docx file name; e.g.: "*2001-01-11_Troll Masters_Gausdal NOR_( Sorensen,H - Carlsen,Magnus ).docx*". If that file name exists, the file will be stored with a increasing running number: *file_name-1.docx*
-
-- at its upper half the first page of the docx, just gives the complete game's [pgn (portable game notation)](https://en.wikipedia.org/wiki/Portable_Game_Notation) as read from the your pgn file, and 
-- at its lower half, the [eco classification](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings); if you have such a [eco classification](eco.md) file (see: eco.xlsx at the git repository). If you do not give that eco.xslx when starting the scipt, a docx without the game's [eco classification](eco.md) will be generated.
-- and several pages the with board diagrams of the game, one diagram for each ply (half move). White moves - left side, Black moves - right side; just a table with two columns. Below each diagram the ply is noted in [minimal san (standard algebraic notation)](https://en.wikipedia.org/wiki/Chess_notation) not in figurine. Minimal san e.g.: 1. e4 and not 1. e2e4 (which is long san).
+- first page's upper half gives the complete game's [pgn (portable game notation)](https://en.wikipedia.org/wiki/Portable_Game_Notation) as read from the your pgn file, and 
+- first page's lower half will mention the [eco classification](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings); if you have such an [eco classification](eco.md) file (see: eco.zip at the git repository, it is a zipped eco.csv). If you do not give that eco.zip when starting the script, a docx without the game's [eco classification](eco.md) will be generated.
+- finally several pages the with board diagrams of the game, one diagram for each ply (half move). White moves - left side, Black moves - right side; just a table with two columns. Below each diagram the ply is noted in [minimal san (standard algebraic notation)](https://en.wikipedia.org/wiki/Chess_notation) not in figurine. Minimal san e.g.: 1. e4 and not 1. e2e4 (which is long san).
 - a footer: just with the page number of that game's docx: "Page 1 of 6".
 
 ## The processing - how it works
+- run_pgn2docx.py
+  - `main`
+     - `get_pgnfile_names_from_dir(pgn_dir='PGN/', ext='.pgn')->list` - lists all pgn file from the directory PGN/
+        - `pgn.get_games_from_pgnfile(file_name:str)->pd.DataFrame` gets all pgn games from a pgn file
+          - `eco.get_eco_data_for(eco=None, pgn=None) -> dict` gets the eco classification for a game. Sometime you have an eco classification, which can be verified here, but significant for the eco classification is the game's pgn - its inital plies (half moves) classifies it; for details and historical aspects see [ECO page](eco.md).
+          - `pgn.gen_document_from_game(game_dict: dict, eco_dict: dict, ttf_font_name='Chess Merida')->Document` generates the docx data structure
+          - `pgn.store_document(doc: Document, file_name: str)-> dict` gets the docx structure, stores it and verifies that it is saved; the file name will printed
+        - next game of pgn file to process
+      - next pgn file to process
+
+Each script (*chessboard.py*, *eco.py*, *pgn.py*) have its own *main* function that processses some minor test, to ensure its major functionality.
+
+Its details are given at:
+- [chessboard.py](chessboard.md)
+- [echo.py](eco.md)
+- [pgn.py](pgn.md)
+
+Unittests are given with *test_chessboard.py*, *test_eco.py*, *test_pgn.py*, and summarized with the *bash* script *test.sh*, which is just 
+```sh
+    #!/bin/bash
+    python -m unittest test_chessboard.py --verbose
+    python -m unittest test_eco.py --verbose
+    python -m unittest test_pgn.py --verbose
+```
+
 
 ## Installation and usage
-1. actually not a package to install, just download the master branch
+1. actually no package to install, just download the master branch
 2. install the TTF at your system, see [README.md](https://github.com/hlotze/pgn2docx/blob/master/README.md)
-3. check the *requirements.txt* from the master of the repo against your venv - you need at least *chess*, *docx*
+3. check the *requirements.txt* from the master of the repo against your venv - you need at least *chess*, *docx* - you may take a look about [my enviroment description](env.md)
 4. put a *my_file.pgn* at directory PGN/, and
 5. run the *run_pgn2docx.py*, e.g. with 
 
     > python ./run_pgn2docx.py 
 
-    you can terminate the job always with the ctrl+c
+    Usually pgn files have multiple games (thousands) listed, best to start initially with a smaller pgn file; see examples in `PGN/` folder.
+
+    One docx generation takes <1 sec.
+
+    You can terminate the job always with the ctrl+c
 
