@@ -1,6 +1,6 @@
 Rediscovering playing chess during Corona lock down, I am missing printouts or pdf [booklets](https://helpx.adobe.com/acrobat/kb/print-booklets-acrobat-reader.html) of my chess games at [lichess.org](https://lichess.org/) - with this the work on these scripts started.
 
-[[images/printout060.png|alt='chess docx printout'](images/printout.png)]
+[[images/printout060.png|alt='chess docx printout']](images/printout.png)
 
 
 Getting familiar with [`python-chess`](https://python-chess.readthedocs.io/en/latest/), the analysis of pgn files became straightforward, and svg rendering of graphs works fine. Having in mind the chess books' diagrams, I recognize the True Type Fonts for chess, that provide high quality, high contrast plots in B/W, allowig even smaller diagrams on a printed A4 page - and can be used in office programs for manual annotations (Microsoft Office 365, [LibreOffice](https://www.libreoffice.org/), [Apache OpenOffice](https://www.openoffice.org/)).
