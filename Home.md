@@ -52,7 +52,7 @@ In most cases you will get zipped files, the scripts will only process unzipped 
 
 The docx files are stored at folder `DOCX/`. Each game of a pgn file will get its own docx file.
 
-Tags 1-4 of the *seven tag roaster* are used for the docx file name; e.g.: "*2001-01-11_Troll Masters_Gausdal NOR_( Sorensen,H - Carlsen,Magnus ).docx*". If that file name exists, the file will be stored with a increasing running number: *file_name-1.docx*
+Tags 1-4 of the *seven tag roaster* are used for the docx file name; e.g.: "**2001-01-11_Troll Masters_Gausdal NOR_( Sorensen,H - Carlsen,Magnus ).docx**". If that file name exists, the file will be stored with a increasing running number: *\<file_name\>**-1**.docx*
 
 A docx is structured with
 - a header at each page, with five elements of the *seven tag roaster*
@@ -63,26 +63,26 @@ A docx is structured with
   5. result
 
 - first page's upper half gives the complete game's [pgn (portable game notation)](https://en.wikipedia.org/wiki/Portable_Game_Notation) as read from the your pgn file, and 
-- first page's lower half will mention the [eco classification](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings); if you have such an [eco classification](eco.md) file (see: eco.zip at the git repository, it is a zipped eco.csv). If you do not give that eco.zip when starting the script, a docx without the game's [eco classification](eco.md) will be generated.
+- first page's lower half will mention the [eco classification](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings); if you have such an [eco classification](eco.md) file (see: `eco.zip` at the git repository, it is a zipped `eco.csv`). If you do not give that eco.zip when starting the script, a docx without the game's [eco classification](eco.md) will be generated.
 - finally several pages the with board diagrams of the game, one diagram for each ply (half move). White moves - left side, Black moves - right side; just a table with two columns. Below each diagram the ply is noted in [minimal san (standard algebraic notation)](https://en.wikipedia.org/wiki/Chess_notation) not in figurine. Minimal san e.g.: 1. e4 and not 1. e2e4 (which is long san).
 - a footer: just with the page number of that game's docx: "Page 1 of 6".
 
 ## The processing - how it works
 - run_pgn2docx.py
   - `main`
-     - `get_pgnfile_names_from_dir(pgn_dir='PGN/', ext='.pgn')->list` - lists all pgn file from the directory PGN/
+     - `get_pgnfile_names_from_dir(pgn_dir='PGN/', ext='.pgn')->list` - lists all pgn file from the directory `PGN/`
         - `pgn.get_games_from_pgnfile(file_name:str)->pd.DataFrame` gets all pgn games from a pgn file
-          - `eco.get_eco_data_for(eco=None, pgn=None) -> dict` gets the eco classification for a game. Sometime you have an eco classification, which can be verified here, but significant for the eco classification is the game's pgn - its inital plies (half moves) classifies it; for details and historical aspects see [ECO page](eco.md).
+          - `eco.get_eco_data_for(eco=None, pgn=None) -> dict` gets the eco classification for a game. Sometimes you have an eco classification, which can be verified here, but significant for the eco classification, as used here, is the game's pgn - its inital plies (half moves) classifies it; for details and historical aspects see [ECO page](eco.md).
           - `pgn.gen_document_from_game(game_dict: dict, eco_dict: dict, ttf_font_name='Chess Merida')->Document` generates the docx data structure
           - `pgn.store_document(doc: Document, file_name: str)-> dict` gets the docx structure, stores it and verifies that it is saved; the file name will printed
         - next game of pgn file to process
       - next pgn file to process
 
-Each script (*chessboard.py*, *eco.py*, *pgn.py*) have its own *main* function that processses some minor test, to ensure its major functionality.
+Each script (*chessboard.py*, *eco.py*, *pgn.py*) have its own *main* function that processses some minor tests, to ensure its major functionality.
 
 Its details are given at:
 - [chessboard.py](chessboard.md)
-- [echo.py](eco.md)
+- [eco.py](eco.md)
 - [pgn.py](pgn.md)
 
 Unittests are given with *test_chessboard.py*, *test_eco.py*, *test_pgn.py*, and summarized with the *bash* script *test.sh*, which is just 
@@ -98,7 +98,7 @@ Unittests are given with *test_chessboard.py*, *test_eco.py*, *test_pgn.py*, and
 1. actually no package to install, just download the master branch
 2. install the TTF at your system, see [README.md](https://github.com/hlotze/pgn2docx/blob/master/README.md)
 3. check the *requirements.txt* from the master of the repo against your venv - you need at least *chess*, *docx* - you may take a look about [my enviroment description](env.md)
-4. put a *my_file.pgn* at directory PGN/, and
+4. put a *\<your_pgn_file.pgn\>* at directory `PGN/`, and
 5. run the *run_pgn2docx.py*, e.g. with 
 
     > python ./run_pgn2docx.py 
