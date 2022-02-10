@@ -12,20 +12,34 @@ ECO used here is for chess game classification, based on the opening phase of th
 "2013","E99","Indian Defenses","King's Indian","Orthodox, Aronin-Taimanov, Benko attack","1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Nf3 O-O 6. Be2 e5 7. O-O Nc6 8. d5 Ne7 9. Ne1 Nd7 10. f3 f5 11. g4","g4","r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P1P1/2N2P2/PP2B2P/R1BQNRK1 b - - 0 11","11. g4 ... "
 
 ```
-The game's pgn is checked against the eco's pgn and the eco code, title and a small diagram (from the fen) after the last ply is given back.
+The game's pgn is checked against the eco's pgn, and gives back the eco code, title and a small diagram (from the fen) after the last ply.
 
 ## Other eco classifications
 There are several others, not only with 2.000 but  >12.000 lines, or with mutiple languages. A good eco list is given at [Wikipedia ECO](https://en.wikipedia.org/wiki/List_of_chess_openings). There are GUI Openings Explorers like [SCID](http://scid.sourceforge.net/), which is a chess database!
 
-## An historical aspect
-The analysis on chess openings has been started about [1497](https://en.wikipedia.org/wiki/Chess_theory#Opening_theory) or [1974-1979](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings), but from ancient times the eco ancestor has be used as: both oponents aggreed starting positions, with that the oponents will start their game, see [Wikipedia Tabija (ger.only)](https://de.wikipedia.org/wiki/Tabija) or [The Arabic origin of the chess term “Tabiya”](https://arabic-for-nerds.com/knights-tour-ancient-arab-chess-puzzle/).
+## A historical aspect
+The analysis on chess openings has been started about [1497](https://en.wikipedia.org/wiki/Chess_theory#Opening_theory) or [1974-1979](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings). In ancient times the eco ancestor, *Tabija*, has be used as both oponents aggreed starting positions, with that the oponents will start their game, see [Wikipedia Tabija (german)](https://de.wikipedia.org/wiki/Tabija) or [The Arabic origin of the chess term “Tabiya”](https://arabic-for-nerds.com/knights-tour-ancient-arab-chess-puzzle/).
 
 ## Eco is chess knowledge
-I like to compare the openings classification with the with the endgame tables bases, knowing each move with 3, 4, 5, 6, 7 figures on the board in each combination on its way to the mate.
+I like to compare the openings classification with the [endgame table bases](https://syzygy-tables.info/), knowing each move with 3, 4, 5, 6, 7 figures on the board in each combination on its way to the mate.
 
 The openings have been compiled by chess master during decades, providing us now the risks and oportunities of chosen plies on our way to the middle game.  
 
-Both is documented chess knowledge, you may put in tables - and more and more the middlegame is the decision maker about the winner. 
+Both is documented chess knowledge, you may put in tables - and more and more the middlegame is the decision maker about the winner or winning strategy. 
+
+## `eco.py` in a nutshell
+
+The `eco.py` provide structures and functions about the eco portion of a game used for generating a chess document.
+| structure / function| functionality |
+|---|---|
+| `eco_df` | a pandas DataFrame that holds all the eco data as it was read from `eco.zip` file |
+| `eco_test_data_dict` | a python dictionary, just for tests, with an eco code and its pgn |
+| `normalize_pgn_string(pgn:str) -> str` | return a normalized pgn string, e.g. '1.g4 d5 2.Bg2 c6' will be normalized to '1. g4 d5 2. Bg2 c6|
+| `get_eco_data_for(eco=None, pgn=None) -> dict` | return the eco data for the given eco and pgn, even if eco is wrong or missing. The pgn ist mandatory, without a game's pgn not eco classification can be given. |
+| `main()` | testing some `eco.py` functions for the document generation thread. |
+
+## How we use
+The pgn it taken as the index, in alphabetically revered order it is checked against the game's pgn (both pgns are normalized, i.e. '1. e4 e6' NOT '1.e2 e6'). A match between the game's pgn and the eco pgns will give the eco classification for the game.
 
 ## The vision - next versions
 The classification used here is planned to be changed later by
@@ -35,15 +49,4 @@ The classification used here is planned to be changed later by
 - the eco code's pgn, 
 - the last ply's fen (for the diagram), and 
 - the last played ply (as a note below the diagram).
-  
-## How we use
-The pgn it taken as the index, in alphabetically revered order it is checked against the game's pgn (both pgns are normalized, i.e. '1. e4 e6' NOT '1.e2 e6'). A match between the game's pgn and the eco pgns will give the eco classification for the game.
 
-## the `eco.py`
-
-The `eco.py` provide structures and functions about eco portion of a of chess document
-- `eco_df` : a pandas DataFrame that holds all the eco data
-- `eco_test_data_dict` : a python dictionary, just for tests, with an eco code and its pgn
-- `normalize_pgn_string(pgn:str) -> str` : that return a normalized pgn string, e.g. '1.g4 d5 2.Bg2 c6' will be normalized to '1. g4 d5 2. Bg2 c6'
-- `get_eco_data_for(eco=None, pgn=None) -> dict` : that return the eco data for the given eco and pgn, even if eco is wrong or missing. The pgn ist mandatory, without a game's pgn not eco classification can be given.
-- `main()` : just some test for the `eco.py` that are needed by the main thread of the document generation.
