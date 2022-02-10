@@ -1,1 +1,3 @@
-just a test - what a Footer can be used for
+
+| [Home](https://github.com/hlotze/pgn2docx/wiki) | [chessboard](https://github.com/hlotze/pgn2docx/wiki/chessboard) | [eco](https://github.com/hlotze/pgn2docx/wiki/eco) | [pgn](https://github.com/hlotze/pgn2docx/wiki/pgn) | [ttf](https://github.com/hlotze/pgn2docx/wiki/ttf) | [env](https://github.com/hlotze/pgn2docx/wiki/env) |
+|--|--|--|--|--|--|
