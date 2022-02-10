@@ -32,7 +32,7 @@ warnings.simplefilter(action='ignore', category=FutureWarning)
 
 to be used with
 
-> import pgn
+> `import pgn`
 
 ### main thread functions
 | function | funtionality |

@@ -32,7 +32,7 @@ Both is documented chess knowledge, you may put in tables - and more and more th
 The `eco.py` provide structures and functions about the eco portion of a game used for generating a chess document.
 
 to be used with
->import eco
+> `import eco`
 
 | structure / function| functionality |
 |---|---|

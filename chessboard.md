@@ -11,7 +11,7 @@ import numpy as np
 
 to be used with
 
-> import chessboard as cb
+> `import chessboard as cb`
 
 ### main thread functions
 | function | funtionality |
