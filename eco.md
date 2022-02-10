@@ -30,11 +30,12 @@ Both is documented chess knowledge, you may put in tables - and more and more th
 ## `eco.py` in a nutshell
 
 The `eco.py` provide structures and functions about the eco portion of a game used for generating a chess document.
+
 | structure / function| functionality |
 |---|---|
 | `eco_df` | a pandas DataFrame that holds all the eco data as it was read from `eco.zip` file |
 | `eco_test_data_dict` | a python dictionary, just for tests, with an eco code and its pgn |
-| `normalize_pgn_string(pgn:str) -> str` | return a normalized pgn string, e.g. '1.g4 d5 2.Bg2 c6' will be normalized to '1. g4 d5 2. Bg2 c6|
+| `normalize_pgn_string(pgn:str) -> str` | return a normalized pgn string, e.g. '1.g4 d5 2.Bg2 c6' will be normalized to '1. g4 d5 2. Bg2 c6'; it is a facade for `chess.pgn.read_game(io.StringIO(pgn))` and `game.board().variation_san(game.mainline_moves())` |
 | `get_eco_data_for(eco=None, pgn=None) -> dict` | return the eco data for the given eco and pgn, even if eco is wrong or missing. The pgn ist mandatory, without a game's pgn not eco classification can be given. |
 | `main()` | testing some `eco.py` functions for the document generation thread. |
 

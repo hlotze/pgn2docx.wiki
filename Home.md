@@ -1,3 +1,7 @@
+# pgn2docx
+
+... provides some Python scripts that generates from chess pgn files the docx files, to be used with your prefered office application.
+
 ## About
 Rediscovering playing chess during Corona lock down, I am missing printouts or pdf [booklets](https://helpx.adobe.com/acrobat/kb/print-booklets-acrobat-reader.html) of my chess games - so the work with these scripts began and the repo gets alive.
 
@@ -5,9 +9,9 @@ With [`python-chess`](https://python-chess.readthedocs.io/en/latest/), the analy
 
 This reminds me about my old chess books' diagrams, I recognize the True Type Fonts for chess, that provide high quality, high contrast plots in B/W, allowing even smaller diagrams on a printed A4 page, and will be usfull in office programs for manual annotations (Microsoft Office 365, [LibreOffice](https://www.libreoffice.org/), [Apache OpenOffice](https://www.openoffice.org/)) or transfered to pdf format, for handwritten annotiations at iPad with GoodNotes, Xodo or PDF Expert.
 
-Next the mapping of Chess fonts to its code became a task, initially realized by functions of the [`chessbord.py`](chessboard.md).
+Next the mapping of Chess fonts to its code became a task, initially realized by functions of the [`chessbord.py`](https://github.com/hlotze/pgn2docx/wiki/chessboard).
 
-There are several Chess TTFs (e.g. see [enpassant.dk](http://www.enpassant.dk/chess/fonteng.htm)). Four fonts have been chosen *Chess Condal*, *Chess Kingdom*, *Chess Leipzig* and *Chess Merida* that have a common mapping. Those TTF needs to be installed on your machine, if you like to view the docx digrams with your office app, otherwise you will see garbage text. The mapping for these four TTF is provided with the scripts; the folder `TTF/` gives you that TTFs for your installation; for deatils see [TTF page](ttf.md).
+There are several Chess TTFs (e.g. see [enpassant.dk](http://www.enpassant.dk/chess/fonteng.htm)). Four fonts have been chosen *Chess Condal*, *Chess Kingdom*, *Chess Leipzig* and *Chess Merida* that have a common mapping. Those TTF needs to be installed on your machine, if you like to view the docx digrams with your office app, otherwise you will see garbage text. The mapping for these four TTF is provided with the scripts; the folder `TTF/` gives you that TTFs for your installation; for deatils see [TTF page](https://github.com/hlotze/pgn2docx/wiki/ttf).
 
 Generation of docx documents is done by [python-openxml](https://github.com/python-openxml/python-docx) / [python-docx](https://python-docx.readthedocs.io/en/latest/). 
 
@@ -63,27 +67,27 @@ A docx is structured with
   5. result
 
 - first page's upper half gives the complete game's [pgn (portable game notation)](https://en.wikipedia.org/wiki/Portable_Game_Notation) as read from the your pgn file, and 
-- first page's lower half will mention the [eco classification](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings); if you have such an [eco classification](eco.md) file (see: `eco.zip` at the git repository, it is a zipped `eco.csv`). If you do not give that eco.zip when starting the script, a docx without the game's [eco classification](eco.md) will be generated.
+- first page's lower half will mention the [eco classification](https://en.wikipedia.org/wiki/Encyclopaedia_of_Chess_Openings); if you have such an [eco classification]([eco.md](https://github.com/hlotze/pgn2docx/wiki/eco)) file (see: `eco.zip` at the git repository, it is a zipped `eco.csv`). If you do not give that eco.zip when starting the script, a docx without the game's [eco classification]([eco.md](https://github.com/hlotze/pgn2docx/wiki/eco)) will be generated.
 - finally several pages the with board diagrams of the game, one diagram for each ply (half move). White moves - left side, Black moves - right side; just a table with two columns. Below each diagram the ply is noted in [minimal san (standard algebraic notation)](https://en.wikipedia.org/wiki/Chess_notation) not in figurine. Minimal san e.g.: 1. e4 and not 1. e2e4 (which is long san).
 - a footer: just with the page number of that game's docx: "Page 1 of 6".
 
 ## The processing - how it works
-- run_pgn2docx.py
-  - `main`
-     - `get_pgnfile_names_from_dir(pgn_dir='PGN/', ext='.pgn')->list` - lists all pgn file from the directory `PGN/`
-        - `pgn.get_games_from_pgnfile(file_name:str)->pd.DataFrame` gets all pgn games from a pgn file
-          - `eco.get_eco_data_for(eco=None, pgn=None) -> dict` gets the eco classification for a game. Sometimes you have an eco classification, which can be verified here, but significant for the eco classification, as used here, is the game's pgn - its inital plies (half moves) classifies it; for details and historical aspects see [ECO page](eco.md).
-          - `pgn.gen_document_from_game(game_dict: dict, eco_dict: dict, ttf_font_name='Chess Merida')->Document` generates the docx data structure
-          - `pgn.store_document(doc: Document, file_name: str)-> dict` gets the docx structure, stores it and verifies that it is saved; the file name will printed
-        - next game of pgn file to process
-      - next pgn file to process
+
+| function | fuctionality |
+|---|---|
+| run_pgn2docx.py :: `main` starts |
+| `get_pgnfile_names_from_dir(pgn_dir='PGN/', ext='.pgn')->list` |lists all pgn file from the directory `PGN/`|
+| `pgn.get_games_from_pgnfile(file_name:str)->pd.DataFrame` | gets all pgn games from a pgn file |
+| `eco.get_eco_data_for(eco=None, pgn=None) -> dict` | gets the eco classification for a game. Sometimes you have an eco classification, which can be verified here, but significant for the eco classification, as used here, is the game's pgn - its inital plies (half moves) classifies it; for details and historical aspects see [ECO page](https://github.com/hlotze/pgn2docx/wiki/eco).|
+| `pgn.gen_document_from_game(game_dict: dict, eco_dict: dict, ttf_font_name='Chess Merida')` | generates the docx data structure |
+| `pgn.store_document(doc: Document, file_name: str)-> dict` | gets the docx structure, stores it and verifies that it is saved; the file name will printed |
 
 Each script (*chessboard.py*, *eco.py*, *pgn.py*) have its own *main* function that processses some minor tests, to ensure its major functionality.
 
 Its details are given at:
-- [chessboard.py](chessboard.md)
-- [eco.py](eco.md)
-- [pgn.py](pgn.md)
+- [chessboard.py](https://github.com/hlotze/pgn2docx/wiki/chessboard)
+- [eco.py](https://github.com/hlotze/pgn2docx/wiki/eco)
+- [pgn.py](https://github.com/hlotze/pgn2docx/wiki/pgn)
 
 Unittests are given with *test_chessboard.py*, *test_eco.py*, *test_pgn.py*, and summarized with the *bash* script *test.sh*, which is just 
 ```sh
