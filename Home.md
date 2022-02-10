@@ -73,7 +73,7 @@ A docx is structured with
 
 ## The processing - how it works
 
-| function | fuctionality |
+| function | functionality |
 |---|---|
 | run_pgn2docx.py :: `main` starts by calling |
 | 1. `get_pgnfile_names_from_dir(pgn_dir='PGN/', ext='.pgn')->list` |lists all pgn file from the directory `PGN/`|
