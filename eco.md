@@ -36,9 +36,9 @@ to be used with
 
 | structure / function| functionality |
 |---|---|
-| `eco.eco_df` | a pandas DataFrame that holds all the eco data as it was read from `eco.zip` file |
-| `eco.eco_test_data_dict` | a python dictionary, just for tests, with an eco code and its pgn |
-| `eco.normalize_pgn_string(pgn:str) -> str` | return a normalized pgn string, e.g. '1.g4 d5 2.Bg2 c6' will be normalized to '1. g4 d5 2. Bg2 c6'; it is a facade for `chess.pgn.read_game(io.StringIO(pgn))` and `game.board().variation_san(game.mainline_moves())` |
+| `eco.ECO_DF` | a pandas DataFrame that holds all the eco data as it was read from `eco.zip` file |
+| `eco.ECO_TEST_DATA_DICT` | a python dictionary, just for tests, with an eco code and its pgn |
+| `eco.normalize_pgn_string(pgn: str) -> str` | return a normalized pgn string, e.g. '1.g4 d5 2.Bg2 c6' will be normalized to '1. g4 d5 2. Bg2 c6'; it is a facade for `chess.pgn.read_game(io.StringIO(pgn))` and `game.board().variation_san(game.mainline_moves())` |
 | `eco.get_eco_data_for(eco=None, pgn=None) -> dict` | return the eco data for the given eco and pgn, even if eco is wrong or missing. The pgn ist mandatory, without a game's pgn not eco classification can be given. |
 | `eco.main()` | testing some `eco.py` functions for the document generation thread. |
 

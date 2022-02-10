@@ -27,8 +27,8 @@ to be used with
 
 | function | funtionality |
 |---|---|
-| `cb.TTF_dict` | lists the TTF names vs. the font_file_names |
-| `cb.font_dict` | maps the 2-character tuple to the TTF character |
+| `cb.TTF_DICT` | lists the TTF names vs. the font_file_names |
+| `cb.FONT_DICT` | maps the 2-character tuple to the TTF character |
 | `cb.START_WHITE_STR` | a constant that is the starting chess board from white persective, with the `cb.font_dict` it maps the 64 squares of the cess board an its 32 pieces in starting position, incl. the rank names at left border and file names at bottom border |
 | `cb.str2arr(cb_str: str) -> np.ndarray` | return the chessboard string as ndarray (10,10) |
 | `cb.arr2str(cb_arr: np.ndarray, sep=' ') -> str` | return the chessboard ndarray as string |
