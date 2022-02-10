@@ -76,11 +76,11 @@ A docx is structured with
 | function | functionality |
 |---|---|
 | run_pgn2docx.py :: `main` starts by calling |
-| 1. `get_pgnfile_names_from_dir(pgn_dir='PGN/', ext='.pgn')->list` |lists all pgn file from the directory `PGN/`|
-| 1.1. `pgn.get_games_from_pgnfile(file_name:str)->pd.DataFrame` | gets all pgn games from a pgn file |
+| 1. `get_pgnfile_names_from_dir(pgn_dir='PGN/', ext='.pgn') -> list` |lists all pgn file from the directory `PGN/`|
+| 1.1. `pgn.get_games_from_pgnfile(file_name: str) -> pd.DataFrame` | gets all pgn games from a pgn file |
 | 1.1.1 `eco.get_eco_data_for(eco=None, pgn=None) -> dict` | gets the eco classification for a game. Sometimes you have an eco classification, which can be verified here, but significant for the eco classification, as used here, is the game's pgn - its inital plies (half moves) classifies it; for details and historical aspects see [ECO page](https://github.com/hlotze/pgn2docx/wiki/eco).|
-| 1.1.2 `pgn.gen_document_from_game(game_dict: dict, eco_dict: dict, ttf_font_name='Chess Merida')` | generates the docx data structure |
-| 1.1.3 `pgn.store_document(doc: Document, file_name: str)-> dict` | gets the docx structure, stores it and verifies that it is saved; the file name will printed |
+| 1.1.2 `pgn.gen_document_from_game(game_dict: dict, eco_dict: dict, ttf_font_name='Chess Merida') -> Document` | generates the docx data structure |
+| 1.1.3 `pgn.store_document(doc: Document, file_name: str) -> dict` | gets the docx structure, stores it and verifies that it is saved; the file name will printed |
 
 Each script (*chessboard.py*, *eco.py*, *pgn.py*) have its own *main* function that processses some minor tests, to ensure its major functionality.
 
