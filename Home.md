@@ -89,13 +89,7 @@ Its details are given at:
 - [eco.py](https://github.com/hlotze/pgn2docx/wiki/eco)
 - [pgn.py](https://github.com/hlotze/pgn2docx/wiki/pgn)
 
-Unittests are given with *test_chessboard.py*, *test_eco.py*, *test_pgn.py*, and summarized with the *bash* script *test.sh*, which is just 
-```sh
-    #!/bin/bash
-    python -m unittest test_chessboard.py --verbose
-    python -m unittest test_eco.py --verbose
-    python -m unittest test_pgn.py --verbose
-```
+Unittests are given with *test_chessboard.py*, *test_eco.py*, *test_pgn.py*.
 
 ## Installation and usage
 1. actually no package to install, just download the master branch
