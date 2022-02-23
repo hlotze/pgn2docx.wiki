@@ -57,12 +57,16 @@ import pandas as pd
 ## How we use
 The pgn it taken as the index, in alphabetically revered order it is checked against the game's pgn (both pgns are normalized, i.e. '1. e4 e6' NOT '1.e2 e6'). A match between the game's pgn and the eco pgns will give the eco classification for the game.
 
-## The vision - next versions
-The classification used here is planned to be changed later by
-- storing as xlsx file, so it can be viewed by your prefered office application (Microsoft Office 365, [LibreOffice](https://www.libreoffice.org/), [Apache OpenOffice](https://www.openoffice.org/))
-- just the eco, 
-- one title text (but evtl. in some different languages), 
-- the eco code's pgn, 
-- the last ply's fen (for the diagram), and 
-- the last played ply (as a note below the diagram).
+## Small or Big and English or German
+You may chose from different sizes and languages of eco classification; see folder `ECO/`
+- `eco_en_2k_with_fen.csv`: 2.000 eco classes in English
+- `eco_en_10k_with_fen.csv`: 10.000 eco classes in English (default)
+- `eco_de_10k_with_fen.csv`: 10.000 eco classes in German
+
+Just copy the `csv` file to the working directory and rename it to `eco.csv`
+
+## Some nice examples
+At subfolder `ECO/with_diagrams/` we have
+- `eco_en_2k_with_fen_last_diagram.xlsx`, and
+- `eco_en_2k_all_diagrams.xlsx`
 
