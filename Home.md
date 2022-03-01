@@ -52,7 +52,7 @@ In most cases you will get zipped files, the scripts will only process unzipped 
 
 ## The output - a docx document
 
-[[images/printout.png|alt='chess docx printout']]
+[[images/screen.png|alt='chess docx printout']]
 
 The docx files are stored at folder `DOCX/`. Each game of a pgn file will get its own docx file.
 
