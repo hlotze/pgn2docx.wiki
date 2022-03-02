@@ -71,6 +71,27 @@ A docx is structured with
 - finally several pages the with board diagrams of the game, one diagram for each ply (half move). White moves - left side, Black moves - right side; just a table with two columns. Below each diagram the ply is noted in [minimal san (standard algebraic notation)](https://en.wikipedia.org/wiki/Chess_notation) not in figurine. Minimal san e.g.: 1. e4 and not 1. e2e4 (which is long san).
 - a footer: just with the page number of that game's docx: "Page 1 of 6".
 
+## Print as PDF
+If you like to view that games on your tablet or phone.
+
+### Linux, Ubuntu, Mac
+All generated docx-files are stored at `DOCX/`, you can use the LibreOffice Writer in offline mode. Go to that directory at you console and
+```
+lowriter --headless --convert-to pdf *.docx 
+```
+now you got a pdf-file for each docx-file. To collect them into one pdf file, use gs (ghostscript)
+```
+gs -dBATCH -dNOPAUSE -q -sDEVICE=pdfwrite -dAutoRotatePages=/None -sOutputFile=finished.pdf  file1.pdf file2.pdf 
+```
+If you like some bookmarks, e.g. one for each game, you can find a hint on how to do at [https://www.physics.drexel.edu/~wking/unfolding-disasters-old/posts/PDF_bookmarks_with_Ghostscript/](https://www.physics.drexel.edu/~wking/unfolding-disasters-old/posts/PDF_bookmarks_with_Ghostscript/)
+
+### Windows
+User Office 365 (or LibreOffice Writer) in "offline" mode by:
+
+1.) Have setup a PDF-printer as your default printer.
+
+2.) Manually mark all docx-files in the `DOCX/` that you want to print as PDP. right-click and select `Print` (Windows 11: `Show more options` --> `Print`).
+
 ## The processing - how it works
 
 | function | functionality |
@@ -102,7 +123,7 @@ Unittests are given with *test_chessboard.py*, *test_eco.py*, *test_pgn.py*.
 
     Usually pgn files have multiple games (thousands) listed, best to start initially with a smaller pgn file; see examples in `PGN/` folder.
 
-    One docx generation takes <1 sec.
+    One docx generation takes ~1 sec.
 
-    You can terminate the job always with the ctrl+c
+    You can terminate the job always with the Ctrl+c.
 
